@@ -1,12 +1,14 @@
 """Offline tests. ScriptedLLM stands in for the model so the guard rails can be tested
 against exactly the bad behaviour they exist to catch. It proves the code paths work;
 it says nothing about how well a real model performs."""
+import datetime as dt
 import json
 import re
 from pathlib import Path
 
 import pytest
 
+from forge import validity
 from forge.docs import load_folder
 from forge.evalgen import EvalGenerator, assign_splits, verify_grounding
 from forge.generator import select_tools
@@ -394,3 +396,29 @@ def test_mental_arithmetic_is_rejected_until_the_calculator_is_used():
     agent.d["tools"] = ["csv_lookup", "calculator"]
     reply = agent.ask("What is the goods value of 4 NM-PRS-0415?")
     assert not reply["refused"] and "3460" in reply["answer"] and reply["violations"]
+
+
+def test_validity_verdict_is_checked_against_dates_in_code():
+    today = dt.date(2026, 11, 26)
+    old, new = ["valid for 90 days, until 13 November 2026."], ["prices are valid until 31 December 2026."]
+    assert validity.contradiction("still valid", old, today)
+    assert validity.contradiction("The quotation has expired.", new, today)
+    assert not validity.contradiction("It was valid until 13 November 2026, so it has expired.", old, today)
+    assert not validity.contradiction("It is still valid.", new, today)
+    assert not validity.contradiction("It is still valid.", old + new, today)  # ambiguous: stay silent
+    assert not validity.contradiction("It is still valid.", ["no dates here"], today)
+
+
+@pytest.mark.parametrize("cite_passage", [True, False])
+def test_runner_never_ships_a_wrong_validity_verdict(cite_passage):
+    docs, _ = load_folder(PROC)
+
+    def script(stage, system, user):
+        found = re.findall(r"\[(kestrel[^\]\n]+#\d+)\]", user)
+        script.cite = found[0] if found else script.cite
+        cite = script.cite if cite_passage else "tool:current_date"
+        return {"answer": "still valid", "refused": False, "citations": [cite]}
+    agent = _agent(ScriptedLLM(script), docs)
+    agent.d["tools"] = ["current_date"]
+    reply = agent.ask("Is the Kestrel quotation still valid today?")
+    assert reply["refused"] and "BEFORE today" in reply["violations"][0]

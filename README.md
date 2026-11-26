@@ -134,6 +134,18 @@ These are single runs with only 8 holdout cases each. Checked by hand afterwards
 - **Doubtful eval case (E24).** "What is the current date?" is expected to be refused.
 - **HR runs no tools,** as intended for that brief.
 
+### Fixed after the committed runs
+
+In a manual chat the agent had today's date and the expiry date (13 November 2026) and still answered
+"still valid". `forge/validity.py` now repeats the comparison in code: a verdict that contradicts the cited
+expiry date is sent back, and refused if it stays wrong. Afterwards, three live Kestrel questions answered
+"expired" and one Nordmar question answered "still valid". The committed run artifacts were produced
+before this check. It only reads dates like `13 November 2026` or `2026-11-13` after words such as
+"until", and stays silent when cited dates fall on both sides of today.
+
+Still open: in the same chat, "What would 3 of NM-FIV-2210 cost including discount and freight?" was
+refused. The documents give USD 3900.00.
+
 ## Run artifacts (`runs/<name>/`)
 
 `requirements.{json,md}`, `agent_v1.json` (first draft), `agent.json` (shipped), `docs/`,

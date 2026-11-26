@@ -2,14 +2,16 @@
 The evals and the chat UI use this same code, so what is scored is what ships."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
 from . import prompts as P
+from . import validity
 from .docs import Document, load_folder
 from .llm import LLM, extract_json
 from .retrieval import Index
-from .textutil import looks_like_refusal, numbers
+from .textutil import looks_like_refusal, numbers, tokens
 from .tools import REGISTRY, ToolError, run_tool
 
 MAX_TOOL_CALLS = 5
@@ -93,6 +95,17 @@ class Agent:
                 done.append((name, args, result))
         return done
 
+    def _date_error(self, obj: dict, hits, question: str) -> str | None:
+        if "current_date" not in self.d["tools"] or obj["refused"]:
+            return None
+        texts = [c.text for c in hits if c.id in obj["citations"] and validity.EXPIRY.search(" ".join(c.text.split()))]
+        if not texts:  # only the date tool was cited: use passages from a file the question names
+            asked = set(tokens(question))
+            texts = [c.text for c in hits if asked & (set(tokens(c.doc.rsplit(".", 1)[0].replace("_", " ")))
+                                                      - {"supplier", "term", "polic"})]
+        today = dt.date.fromisoformat(run_tool("current_date", {}, self.docs, self.d["tools"])["date"])
+        return validity.contradiction(obj["answer"], texts, today)
+
     def ask(self, question: str, history: list[dict] | None = None) -> dict:
         history = history or []
         query = question
@@ -149,6 +162,8 @@ class Agent:
                 if bad:
                     errors = [f"these numbers are not in the CONTEXT or TOOL RESULTS: {', '.join(bad)}. "
                               "Remove them, compute them with an attached tool, or refuse"]
+            if not errors and (wrong := self._date_error(obj, hits, question)):
+                errors = [wrong]
             if not errors:
                 break
             violations.append("; ".join(errors))
@@ -165,6 +180,8 @@ class Agent:
         if not errors and not obj["refused"] and check_numbers \
                 and unsupported_numbers(obj["answer"], evidence + " " + question):
             errors = ["ungrounded numbers remain"]
+        if not errors and self._date_error(obj, hits, question):
+            errors = ["wrong date comparison remains"]
         if errors:  # fail closed: an answer that breaks the contract is never shown as fact
             obj = {"answer": "I cannot answer this reliably from the available sources.",
                    "refused": True, "citations": []}
