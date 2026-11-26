@@ -124,6 +124,12 @@ contains a figure found in neither the evidence nor a tool result is rejected.
 
 These are single runs with only 8 holdout cases each. Checked by hand afterwards:
 
+- **A kept fix lowered the HR holdout score from 8/8 to 7/8.** The scope rule added in iteration 2 raised
+  the dev score from 19/20 to 20/20, so it was kept. On holdout case E21 ("what about trip cost reports
+  after 45 days") the first agent gave the documented answer and the final agent refused. The keep/revert
+  decision uses dev cases only, so it could not see this; the holdout score is what exposed it. One case is
+  limited evidence, but this run does not show that the fix improved the agent on unseen questions.
+
 - **Wrong order total (E28).** For three units of NM-FIV-2210 the first-draft agent gave USD 3720.00 as the
   total and left out the USD 180 freight; by the documents the total is USD 3900.00. The eval case was
   labelled "must refuse", although the documents can answer it, so the report records a scope failure and
