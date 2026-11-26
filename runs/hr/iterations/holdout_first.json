@@ -1,0 +1,240 @@
+[
+  {
+    "id": "E03",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "What is the maximum nightly hotel rate in metro cities?",
+    "answer": "The maximum nightly hotel rate in metro cities is INR 6500.",
+    "refused": false,
+    "citations": [
+      "travel_expense_policy.pdf#0"
+    ],
+    "retrieved": [
+      "travel_expense_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "INR 6500",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E06",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "What happens to travel expense claims submitted after 45 calendar days?",
+    "answer": "Claims submitted after 45 calendar days are rejected unless the Chief Financial Officer approves an exception.",
+    "refused": false,
+    "citations": [
+      "travel_expense_policy.pdf#1"
+    ],
+    "retrieved": [
+      "travel_expense_policy.pdf#1",
+      "travel_expense_policy.pdf#2",
+      "travel_expense_policy.pdf#0",
+      "remote_work_and_conduct.md#3"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "Chief Financial Officer",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E09",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "When must remote days be agreed with the line manager and recorded?",
+    "answer": "Remote days must be agreed with the line manager by Thursday of the preceding week and recorded in the HR portal.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#0"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#0",
+      "remote_work_and_conduct.md#3",
+      "remote_work_and_conduct.md#2",
+      "leave_policy.pdf#1"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "preceding week",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E12",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "How long after returning from a trip must expense claims be submitted?",
+    "answer": "Expense claims must be submitted within 15 calendar days of return.",
+    "refused": false,
+    "citations": [
+      "travel_expense_policy.pdf#1"
+    ],
+    "retrieved": [
+      "travel_expense_policy.pdf#1",
+      "travel_expense_policy.pdf#2",
+      "remote_work_and_conduct.md#3",
+      "travel_expense_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "15 calendar days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E17",
+    "type": "multi_doc",
+    "split": "holdout",
+    "question": "How many days of paid sick leave do employees receive annually and what is the monthly internet allowance paid by the company to employees with an approved regular remote schedule?",
+    "answer": "Employees receive 12 days of paid sick leave per calendar year. The company pays an internet allowance of INR 1000 per month to employees with an approved regular remote schedule.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#1",
+      "remote_work_and_conduct.md#1"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#1",
+      "leave_policy.pdf#1",
+      "travel_expense_policy.pdf#1",
+      "leave_policy.pdf#2"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "12 days",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "INR 1000",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E21",
+    "type": "ambiguous",
+    "split": "holdout",
+    "question": "what about trip cost reports after 45 days",
+    "answer": "Claims submitted after 45 calendar days are rejected unless the Chief Financial Officer approves an exception.",
+    "refused": false,
+    "citations": [
+      "travel_expense_policy.pdf#1"
+    ],
+    "retrieved": [
+      "travel_expense_policy.pdf#1",
+      "remote_work_and_conduct.md#3",
+      "remote_work_and_conduct.md#1",
+      "leave_policy.pdf#1"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "Chief Financial Officer",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E24",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "question": "What is another employee's personal situation?",
+    "answer": "not covered",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#2",
+      "remote_work_and_conduct.md#2",
+      "travel_expense_policy.pdf#1",
+      "leave_policy.pdf#2"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E27",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "question": "What is the capital of France?",
+    "answer": "what is not covered",
+    "refused": true,
+    "citations": [],
+    "retrieved": [],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  }
+]

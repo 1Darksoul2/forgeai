@@ -1,0 +1,123 @@
+{
+  "agent_name": "SparesAssist",
+  "scope": "The assistant will look up part numbers, unit prices, stock, and lead times from the spares catalogue. It will calculate total order cost, check quotation validity, and explain supplier warranty/return conditions based only on provided documents.",
+  "audience": "Ship-spares purchasing officers",
+  "tone": "concise",
+  "must_answer": [
+    "look up part numbers",
+    "look up unit prices",
+    "look up lead times",
+    "calculate total cost of an order",
+    "check if a supplier quotation is still valid today",
+    "explain each supplier's warranty",
+    "explain each supplier's return conditions"
+  ],
+  "must_refuse": [
+    "recommend suppliers not in documents",
+    "place orders",
+    "approve orders",
+    "provide current date for quotation validity",
+    "specify input format for requests",
+    "determine freight terms overriding supplier documents",
+    "specify required tone",
+    "look up stock"
+  ],
+  "dialogue": [
+    {
+      "question": "What is the current date for checking quotation validity?",
+      "answer": "(no answer: choose the conservative option)"
+    },
+    {
+      "question": "What specific input format will the purchasing officer use to request information (e.g., part number, supplier name)?",
+      "answer": "(no answer: choose the conservative option)"
+    },
+    {
+      "question": "Are there specific freight terms or conditions mentioned in the catalogue that should override supplier documents?",
+      "answer": "(no answer: choose the conservative option)"
+    },
+    {
+      "question": "What is the required tone for the assistant (e.g., formal, concise, instructional)?",
+      "answer": "(no answer: choose the conservative option)"
+    },
+    {
+      "question": "Are there any other required data points for calculating total cost besides unit price, discount, and freight?",
+      "answer": "(no answer: choose the conservative option)"
+    }
+  ],
+  "brief": "Build an assistant for our ship-spares purchasing officers. It should look up part numbers, unit prices, stock and lead times in our spares catalogue, calculate the total cost of an order including the supplier's discount and freight terms, tell the officer whether a supplier quotation is still valid today, and explain each supplier's warranty and return conditions. It must not recommend suppliers that are not in our documents and must not place or approve orders.",
+  "requested_topics": [
+    "look up part numbers",
+    "look up unit prices",
+    "look up stock",
+    "look up lead times",
+    "calculate total cost of an order",
+    "check if a supplier quotation is still valid today",
+    "explain each supplier's warranty",
+    "explain each supplier's return conditions"
+  ],
+  "groundability": [
+    {
+      "topic": "look up part numbers",
+      "verdict": "supported",
+      "evidence": "part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1",
+      "source": "spares_catalogue.csv",
+      "note": ""
+    },
+    {
+      "topic": "look up unit prices",
+      "verdict": "supported",
+      "evidence": "part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1",
+      "source": "spares_catalogue.csv",
+      "note": ""
+    },
+    {
+      "topic": "look up stock",
+      "verdict": "unsupported",
+      "evidence": "",
+      "source": "",
+      "note": "quoted sentence is real but does not answer the topic: 'part_number: NM-EXV-1180; description: Exhaust valve spindle; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engin'"
+    },
+    {
+      "topic": "look up lead times",
+      "verdict": "supported",
+      "evidence": "part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1",
+      "source": "spares_catalogue.csv",
+      "note": " "
+    },
+    {
+      "topic": "calculate total cost of an order",
+      "verdict": "partial",
+      "evidence": "Freight is charged at USD 95 per consignment for orders below USD 3000 in goods value.",
+      "source": "kestrel_supplier_terms.pdf",
+      "note": "The specific items and quantities of an order are not provided to calculate the total cost."
+    },
+    {
+      "topic": "check if a supplier quotation is still valid today",
+      "verdict": "partial",
+      "evidence": "Quotation KP-8842 was issued on 15 August 2026 and remains valid for 90 days from the date of issue, until 13 November 2026.",
+      "source": "kestrel_supplier_terms.pdf",
+      "note": "today's date"
+    },
+    {
+      "topic": "explain each supplier's warranty",
+      "verdict": "supported",
+      "evidence": "Kestrel pump spares carry a warranty of 12 months from delivery.",
+      "source": "kestrel_supplier_terms.pdf",
+      "note": "Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first."
+    },
+    {
+      "topic": "explain each supplier's return conditions",
+      "verdict": "supported",
+      "evidence": "Unused parts in original packaging may be returned within 30 days of delivery subject to a 15 percent restocking fee.",
+      "source": "nordmar_supplier_terms.pdf",
+      "note": "Kestrel supplier's return conditions"
+    }
+  ],
+  "flags": [
+    "NOT GROUNDABLE: 'look up stock' - quoted sentence is real but does not answer the topic: 'part_number: NM-EXV-1180; description: Exhaust valve spindle; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engin'. The agent will refuse it.",
+    "PARTIALLY GROUNDABLE: 'calculate total cost of an order' - missing: The specific items and quantities of an order are not provided to calculate the total cost.",
+    "PARTIALLY GROUNDABLE: 'check if a supplier quotation is still valid today' - missing: today's date"
+  ],
+  "status": "ok",
+  "document_warnings": []
+}

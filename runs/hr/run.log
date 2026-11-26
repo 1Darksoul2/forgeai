@@ -1,0 +1,20 @@
+[    0.0s] provider nvidia, model nvidia/nemotron-3.5-bolt-e4b, judge nvidia/nemotron-3.5-lightning-30b-a3b
+[    0.2s] 1/5 intake: 3 documents
+[    7.5s] 2/5 groundability guard
+[   26.6s]   NOT GROUNDABLE: 'answer what salary increment they will get this year' - salary increment they will get this year. The agent will refuse it.
+[   26.6s] 3/5 generating agent definition
+[   31.6s]   tools: none
+[   31.6s] 4/5 generating eval set
+[   31.6s]   answerable cases from 6 passages
+[  507.7s]   two-passage cases
+[  518.6s]   ambiguous-phrasing cases
+[  524.5s]   out-of-scope cases
+[  620.2s]   28 cases (20 dev, 8 holdout), 21 candidates rejected
+[  620.2s] 5/5 critic-optimizer loop
+[  736.4s]   judge self-test: 0/10 errors
+[ 1037.5s]   iteration 0: dev 19/20
+[ 1039.8s]   iteration 1: prompt rule fix for prompt_defect
+[ 1124.5s]   iteration 1: dev 19/20 -> reverted
+[ 1124.5s]   iteration 2: prompt rule fix for prompt_defect
+[ 1189.9s]   iteration 2: dev 20/20 -> kept
+[ 1210.1s] done: holdout 7/8. Report: runs\hr\report.md

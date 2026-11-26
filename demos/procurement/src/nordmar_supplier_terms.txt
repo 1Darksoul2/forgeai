@@ -1,0 +1,16 @@
+# Nordmar Engineering - Supplier Terms and Framework Quotation NM-Q-2026-118
+# 1. Validity
+Framework quotation NM-Q-2026-118 was issued on 1 September 2026 and its prices are valid until 31 December 2026.
+# 2. Volume Discount
+A discount of 5 percent applies to orders with a goods value of USD 5000 or more. A discount of 8 percent applies to orders with a goods value of USD 12000 or more. Discounts are calculated on goods value before freight.
+# 3. Freight
+Freight to Indian ports is charged at a flat USD 180 per consignment. Freight is free for orders with a goods value above USD 8000 before discount.
+Urgent air freight is charged at USD 650 per consignment and is never free.
+# 4. Lead Times
+Catalogue lead times are counted in calendar days from written purchase order acceptance.
+# 5. Warranty
+Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first. Wear parts including piston rings and gaskets carry a warranty of 6 months from installation.
+# 6. Returns
+Unused parts in original packaging may be returned within 30 days of delivery subject to a 15 percent restocking fee. Defective parts are returned free of charge. Electrical and made-to-order items cannot be returned unless defective.
+# 7. Payment
+Payment is due 45 days from the invoice date.

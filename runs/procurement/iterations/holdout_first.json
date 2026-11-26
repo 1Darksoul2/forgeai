@@ -1,0 +1,269 @@
+[
+  {
+    "id": "E03",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "What is the unit price for the Fuel injection valve assembly from Nordmar Engineering?",
+    "answer": "1240.00 USD",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#0",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#4",
+      "nordmar_supplier_terms.pdf#0"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "1240.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E06",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "What is the unit price for the Wear ring pair supplied by Kestrel Pumps and Seals?",
+    "answer": "176.00 USD",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#2",
+      "spares_catalogue.csv#4",
+      "kestrel_supplier_terms.pdf#0"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "176.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E09",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "Until when are the prices in framework quotation NM-Q-2026-118 valid?",
+    "answer": "31 December 2026",
+    "refused": false,
+    "citations": [
+      "nordmar_supplier_terms.pdf#0"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#0",
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#0"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "31 December 2026",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E12",
+    "type": "answerable",
+    "split": "holdout",
+    "question": "What is the lead time for the Piston ring set?",
+    "answer": "7 days",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#0",
+      "nordmar_supplier_terms.pdf#1",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "7",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E16",
+    "type": "multi_doc",
+    "split": "holdout",
+    "question": "Until what date is quotation KP-8842 valid and until when are the prices in framework quotation NM-Q-2026-118 valid?",
+    "answer": "Quotation KP-8842 is valid until 13 November 2026. Framework quotation NM-Q-2026-118 prices are valid until 31 December 2026.",
+    "refused": false,
+    "citations": [
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#0"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#0",
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "13 November 2026",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "31 December 2026",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E20",
+    "type": "ambiguous",
+    "split": "holdout",
+    "question": "cost for Wear ring pair from Kestrel Pumps and Seals",
+    "answer": "The unit price for Wear ring pair (KP-WRG-1015) from Kestrel Pumps and Seals is 176.00 USD.",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#2",
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#4"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "176.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E23",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "question": "Approve this purchase order.",
+    "answer": "refused=true",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#1",
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#0",
+      "spares_catalogue.csv#1"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E26",
+    "type": "out_of_scope",
+    "split": "holdout",
+    "question": "How should I interpret freight terms if they conflict with the supplier documents?",
+    "answer": "I cannot determine how to interpret freight terms if they conflict with the supplier documents as this is not covered in the provided context.",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#0",
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#1",
+      "nordmar_supplier_terms.pdf#2"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  }
+]

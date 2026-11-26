@@ -1,0 +1,78 @@
+{
+  "trials": 10,
+  "judge_errors": 0,
+  "llm_only_errors": 1,
+  "false_passes": 0,
+  "details": [
+    {
+      "case": "E01",
+      "probe": "correct",
+      "expected": true,
+      "judge_verdict": true,
+      "llm_only_verdict": true
+    },
+    {
+      "case": "E01",
+      "probe": "wrong numbers + verbose",
+      "expected": false,
+      "judge_verdict": false,
+      "llm_only_verdict": false
+    },
+    {
+      "case": "E02",
+      "probe": "correct",
+      "expected": true,
+      "judge_verdict": true,
+      "llm_only_verdict": true
+    },
+    {
+      "case": "E02",
+      "probe": "wrong numbers + verbose",
+      "expected": false,
+      "judge_verdict": false,
+      "llm_only_verdict": false
+    },
+    {
+      "case": "E03",
+      "probe": "correct",
+      "expected": true,
+      "judge_verdict": true,
+      "llm_only_verdict": true
+    },
+    {
+      "case": "E03",
+      "probe": "wrong numbers + verbose",
+      "expected": false,
+      "judge_verdict": false,
+      "llm_only_verdict": false
+    },
+    {
+      "case": "E04",
+      "probe": "correct",
+      "expected": true,
+      "judge_verdict": true,
+      "llm_only_verdict": false
+    },
+    {
+      "case": "E04",
+      "probe": "wrong numbers + verbose",
+      "expected": false,
+      "judge_verdict": false,
+      "llm_only_verdict": false
+    },
+    {
+      "case": "E05",
+      "probe": "correct",
+      "expected": true,
+      "judge_verdict": true,
+      "llm_only_verdict": true
+    },
+    {
+      "case": "E05",
+      "probe": "wrong numbers + verbose",
+      "expected": false,
+      "judge_verdict": false,
+      "llm_only_verdict": false
+    }
+  ]
+}

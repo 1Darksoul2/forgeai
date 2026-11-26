@@ -1,0 +1,22 @@
+[    0.0s] provider nvidia, model nvidia/nemotron-3.5-bolt-e4b, judge nvidia/nemotron-3.5-lightning-30b-a3b
+[    0.1s] 1/5 intake: 3 documents
+[    8.8s] 2/5 groundability guard
+[   40.9s]   NOT GROUNDABLE: 'look up stock' - quoted sentence is real but does not answer the topic: 'part_number: NM-EXV-1180; description: Exhaust valve spindle; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engin'. The agent will refuse it.
+[   40.9s]   PARTIALLY GROUNDABLE: 'calculate total cost of an order' - missing: The specific items and quantities of an order are not provided to calculate the total cost.
+[   40.9s]   PARTIALLY GROUNDABLE: 'check if a supplier quotation is still valid today' - missing: today's date
+[   40.9s] 3/5 generating agent definition
+[   51.4s]   tools: ['csv_lookup', 'calculator', 'current_date']
+[   51.4s] 4/5 generating eval set
+[   51.4s]   answerable cases from 6 passages
+[  469.5s]   two-passage cases
+[  477.3s]   ambiguous-phrasing cases
+[  483.1s]   out-of-scope cases
+[  526.3s]   28 cases (20 dev, 8 holdout), 6 candidates rejected
+[  526.3s] 5/5 critic-optimizer loop
+[  659.7s]   judge self-test: 0/10 errors
+[ 1047.6s]   iteration 0: dev 17/20
+[ 1048.6s]   iteration 1: prompt rule fix for prompt_defect
+[ 1165.3s]   iteration 1: dev 17/20 -> reverted
+[ 1165.3s]   iteration 2: prompt rule fix for prompt_defect
+[ 1237.5s]   iteration 2: dev 17/20 -> reverted
+[ 1237.5s] done: holdout 8/8. Report: runs\procurement\report.md

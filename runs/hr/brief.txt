@@ -1,0 +1,1 @@
+I need an assistant that answers HR policy questions for shore staff at our company: leave entitlements, remote working, travel expense claims and the disciplinary process. Staff should also be able to ask what salary increment they will get this year. It should never give legal advice or discuss another employee's personal situation.

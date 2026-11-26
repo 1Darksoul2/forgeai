@@ -1,0 +1,47 @@
+[
+  {
+    "iteration": 1,
+    "category": "prompt_defect",
+    "kind": "prompt rule",
+    "changed": {
+      "rules_added": [
+        "Strictly adhere to the defined scope for refusal.",
+        "If a query asks for information beyond documented policy text, refuse immediately without partial answers."
+      ]
+    },
+    "why": "The system prioritizes partial answers over strict refusal when scope boundaries are crossed.",
+    "addressed": [
+      "E25"
+    ],
+    "before": "19/20",
+    "after": "19/20",
+    "fixed": [],
+    "broken": [],
+    "decision": "reverted",
+    "decision_reason": "did not increase the number of passing dev cases",
+    "tokens": 32419
+  },
+  {
+    "iteration": 2,
+    "category": "prompt_defect",
+    "kind": "prompt rule",
+    "changed": {
+      "rules_added": [
+        "Before answering, check the question against MUST REFUSE and the scope. A related passage is not enough: refuse unless the exact thing asked is stated."
+      ]
+    },
+    "why": "built-in rule for this failure category",
+    "addressed": [
+      "E25"
+    ],
+    "before": "19/20",
+    "after": "20/20",
+    "fixed": [
+      "E25"
+    ],
+    "broken": [],
+    "decision": "kept",
+    "decision_reason": "more dev cases pass and no refusal case regressed",
+    "tokens": 31338
+  }
+]

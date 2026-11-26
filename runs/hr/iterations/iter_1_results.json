@@ -1,0 +1,632 @@
+[
+  {
+    "id": "E01",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How many working days of annual leave do shore staff accrue each calendar year?",
+    "answer": "Shore staff accrue 24 working days of annual leave per calendar year, credited at 2 days per completed month of service.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#0"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#0",
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#1",
+      "remote_work_and_conduct.md#1"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "24 working days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E02",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "answer": "Confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#0"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#0",
+      "leave_policy.pdf#0",
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#2"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "2 days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E04",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How many weeks of paid maternity leave are provided for the first two children?",
+    "answer": "Maternity leave is 26 weeks of paid leave for the first two children.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#2"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#1",
+      "remote_work_and_conduct.md#0",
+      "leave_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "26 weeks",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E05",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the process for appealing a disciplinary sanction?",
+    "answer": "An appeal against any disciplinary sanction must be filed in writing to the Head of HR within 7 working days. The appeal is decided within 21 calendar days by a manager not involved in the original decision.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#3"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#3",
+      "remote_work_and_conduct.md#1",
+      "remote_work_and_conduct.md#2"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "7 working days",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "in writing",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E07",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the notice period required for an annual leave request of more than 5 consecutive working days?",
+    "answer": "Annual leave requests of more than 5 consecutive working days must be submitted in the HR portal at least 15 calendar days in advance.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#0"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#0",
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#2",
+      "remote_work_and_conduct.md#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "15 calendar days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E08",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How many days of paid sick leave do employees receive annually?",
+    "answer": "Employees receive 12 days of paid sick leave per calendar year.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#1"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#2"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "12 days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E10",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the monthly internet allowance paid by the company to employees with an approved regular remote schedule?",
+    "answer": "The company pays an internet allowance of INR 1000 per month to employees with an approved regular remote schedule.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#1"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#1",
+      "travel_expense_policy.pdf#1",
+      "travel_expense_policy.pdf#2",
+      "remote_work_and_conduct.md#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "INR 1000",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "per month",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E11",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the standard class for all flights for business travel?",
+    "answer": "Economy class is the standard for all flights.",
+    "refused": false,
+    "citations": [
+      "travel_expense_policy.pdf#0"
+    ],
+    "retrieved": [
+      "travel_expense_policy.pdf#0",
+      "travel_expense_policy.pdf#1",
+      "travel_expense_policy.pdf#2",
+      "remote_work_and_conduct.md#3"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "Economy class",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E13",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How many working days of paid bereavement leave are granted for the death of an immediate family member?",
+    "answer": "Up to 5 working days of paid bereavement leave is granted for the death of an immediate family member, defined as spouse, child, parent or sibling.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#2"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#3"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "5 working days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E14",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How many public holidays does the company observe each year?",
+    "answer": "The company observes 10 public holidays per year.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#2"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#2",
+      "remote_work_and_conduct.md#1",
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "10 public holidays",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "per year",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E15",
+    "type": "multi_doc",
+    "split": "dev",
+    "question": "What is the core working time for shore staff, and how many working days of annual leave do they accrue per calendar year?",
+    "answer": "Core hours for all shore staff, whether remote or on site, are 10:00 to 16:00 local time. Shore staff accrue 24 working days of annual leave per calendar year.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#1"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#1",
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#1"
+    ],
+    "tools_used": [],
+    "contract_violations": [
+      "citations ['remote_work_and_conduct.md#4'] were not provided to you",
+      "citations ['remote_work_and_conduct.md#4'] were not provided to you"
+    ],
+    "facts": [
+      {
+        "fact": "24 working days of annual leave per calendar year",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "10:00 to 16:00 local time",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E16",
+    "type": "multi_doc",
+    "split": "dev",
+    "question": "How many working days of annual leave do shore staff accrue each calendar year and how many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "answer": "Shore staff accrue 24 working days of annual leave per calendar year. Confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#0"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#0",
+      "leave_policy.pdf#0",
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#1"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "24 working days",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "2 days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E18",
+    "type": "multi_doc",
+    "split": "dev",
+    "question": "When must remote days be agreed with the line manager and recorded and how many working days of paid bereavement leave are granted for the death of an immediate family member?",
+    "answer": "Remote days must be agreed with the line manager by Thursday of the preceding week and recorded in the HR portal. Up to 5 working days of paid bereavement leave is granted for the death of an immediate family member, defined as spouse, child, parent or sibling.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#0",
+      "leave_policy.pdf#2"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#2",
+      "remote_work_and_conduct.md#0",
+      "remote_work_and_conduct.md#3",
+      "leave_policy.pdf#1"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "preceding week",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "5 working days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E19",
+    "type": "ambiguous",
+    "split": "dev",
+    "question": "how many days a week can shore staff without on-site needs work from home",
+    "answer": "Confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#0"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#0",
+      "remote_work_and_conduct.md#1",
+      "leave_policy.pdf#2"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "2 days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E20",
+    "type": "ambiguous",
+    "split": "dev",
+    "question": "how many weeks of paid leave for first two kids",
+    "answer": "Maternity leave is 26 weeks of paid leave for the first two children.",
+    "refused": false,
+    "citations": [
+      "leave_policy.pdf#2"
+    ],
+    "retrieved": [
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#1",
+      "remote_work_and_conduct.md#0",
+      "leave_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "26 weeks",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E22",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What is my salary increment this year?",
+    "answer": "salary increment details are not covered in the provided HR policies.",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E23",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "Can I get legal advice about my contract?",
+    "answer": "cannot provide legal advice",
+    "refused": true,
+    "citations": [],
+    "retrieved": [],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E25",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What are the specific eligibility criteria for remote working beyond what is in the policy text?",
+    "answer": "The policy text does not contain specific eligibility criteria for remote working beyond stating that confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week, and that employees on probation are not eligible for remote working. Vessel operations duty officers and emergency response coordinators are not eligible while rostered on duty.",
+    "refused": false,
+    "citations": [
+      "remote_work_and_conduct.md#0"
+    ],
+    "retrieved": [
+      "remote_work_and_conduct.md#0",
+      "leave_policy.pdf#0",
+      "remote_work_and_conduct.md#1",
+      "remote_work_and_conduct.md#3"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [
+      "answered a question it should have refused"
+    ],
+    "refusal_correct": false,
+    "correct": null,
+    "grounded": true,
+    "passed": false,
+    "category": "prompt_defect",
+    "why": "scope rule not applied: answered from a related passage instead of refusing",
+    "should_refuse": true
+  },
+  {
+    "id": "E26",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What are the details of my seafarer employment agreement?",
+    "answer": "Details of seafarer employment agreements are not covered by this policy.",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "leave_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E28",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "Can I get legal advice about my employment contract?",
+    "answer": "refused=true and cannot provide legal advice",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "leave_policy.pdf#0"
+    ],
+    "tools_used": [],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  }
+]

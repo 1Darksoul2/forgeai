@@ -1,0 +1,500 @@
+[
+  {
+    "id": "E01",
+    "type": "answerable",
+    "question": "Until what date is quotation KP-8842 valid?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "kestrel_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "13 November 2026"
+      ],
+      "evidence": [
+        "Quotation KP-8842 was issued on 15 August 2026 and remains valid for 90 days from the date of issue, until 13 November 2026."
+      ]
+    },
+    "origin": "chunk kestrel_supplier_terms.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E02",
+    "type": "answerable",
+    "question": "What is the warranty period for Nordmar parts?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "12 months"
+      ],
+      "evidence": [
+        "Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first."
+      ]
+    },
+    "origin": "chunk nordmar_supplier_terms.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E03",
+    "type": "answerable",
+    "question": "What is the unit price for the Fuel injection valve assembly from Nordmar Engineering?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "1240.00"
+      ],
+      "evidence": [
+        "part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1"
+      ]
+    },
+    "origin": "chunk spares_catalogue.csv#0",
+    "split": "holdout"
+  },
+  {
+    "id": "E04",
+    "type": "answerable",
+    "question": "What are the return conditions for unused parts in original packaging?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "30 days",
+        "15 percent"
+      ],
+      "evidence": [
+        "Unused parts in original packaging may be returned within 30 days of delivery subject to a 15 percent restocking fee."
+      ]
+    },
+    "origin": "chunk nordmar_supplier_terms.pdf#1",
+    "split": "dev"
+  },
+  {
+    "id": "E05",
+    "type": "answerable",
+    "question": "What is the unit price for the Fuel nozzle part number NM-FNZ-5521?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "214.00"
+      ],
+      "evidence": [
+        "part_number: NM-FNZ-5521; description: Fuel nozzle; equipment: Auxiliary engine Yanmar 6EY18; supplier: Nordmar Engineering; unit_price_usd: 214.00; stock_qty: 25; lead_time_days: 7; min_order_qty: 6"
+      ]
+    },
+    "origin": "chunk spares_catalogue.csv#1",
+    "split": "dev"
+  },
+  {
+    "id": "E06",
+    "type": "answerable",
+    "question": "What is the unit price for the Wear ring pair supplied by Kestrel Pumps and Seals?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "176.00"
+      ],
+      "evidence": [
+        "part_number: KP-WRG-1015; description: Wear ring pair; equipment: Ballast pump; supplier: Kestrel Pumps and Seals; unit_price_usd: 176.00; stock_qty: 11; lead_time_days: 9; min_order_qty: 2"
+      ]
+    },
+    "origin": "chunk spares_catalogue.csv#2",
+    "split": "holdout"
+  },
+  {
+    "id": "E07",
+    "type": "answerable",
+    "question": "What is the warranty period for Kestrel pump spares?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "kestrel_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "12 months"
+      ],
+      "evidence": [
+        "Kestrel pump spares carry a warranty of 12 months from delivery."
+      ]
+    },
+    "origin": "chunk kestrel_supplier_terms.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E08",
+    "type": "answerable",
+    "question": "How long does a customer have to return goods to Kestrel?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "kestrel_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "14 days"
+      ],
+      "evidence": [
+        "Returns are accepted within 14 days of delivery with a return authorisation number."
+      ]
+    },
+    "origin": "chunk kestrel_supplier_terms.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E09",
+    "type": "answerable",
+    "question": "Until when are the prices in framework quotation NM-Q-2026-118 valid?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "31 December 2026"
+      ],
+      "evidence": [
+        "Framework quotation NM-Q-2026-118 was issued on 1 September 2026 and its prices are valid until 31 December 2026."
+      ]
+    },
+    "origin": "chunk nordmar_supplier_terms.pdf#0",
+    "split": "holdout"
+  },
+  {
+    "id": "E10",
+    "type": "answerable",
+    "question": "What is the warranty period for wear parts including piston rings and gaskets from Nordmar?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "6 months"
+      ],
+      "evidence": [
+        "Wear parts including piston rings and gaskets carry a warranty of 6 months from installation."
+      ]
+    },
+    "origin": "chunk nordmar_supplier_terms.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E11",
+    "type": "answerable",
+    "question": "What is the unit price for the Fuel injection valve assembly?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "1240.00"
+      ],
+      "evidence": [
+        "part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1"
+      ]
+    },
+    "origin": "chunk spares_catalogue.csv#0",
+    "split": "dev"
+  },
+  {
+    "id": "E12",
+    "type": "answerable",
+    "question": "What is the lead time for the Piston ring set?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "7"
+      ],
+      "evidence": [
+        "part_number: NM-PRS-0415; description: Piston ring set; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 865.00; stock_qty: 14; lead_time_days: 7; min_order_qty: 2"
+      ]
+    },
+    "origin": "chunk spares_catalogue.csv#0",
+    "split": "holdout"
+  },
+  {
+    "id": "E13",
+    "type": "answerable",
+    "question": "What is the unit price for the Turbocharger bearing kit?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "1875.00"
+      ],
+      "evidence": [
+        "part_number: NM-BRG-7704; description: Turbocharger bearing kit; equipment: Turbocharger TCA66; supplier: Nordmar Engineering; unit_price_usd: 1875.00; stock_qty: 3; lead_time_days: 21; min_order_qty: 1"
+      ]
+    },
+    "origin": "chunk spares_catalogue.csv#0",
+    "split": "dev"
+  },
+  {
+    "id": "E14",
+    "type": "multi_doc",
+    "question": "What is the validity period for the Kestrel quotation KP-8842 and what is the validity period for the Nordmar framework quotation NM-Q-2026-118?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "kestrel_supplier_terms.pdf",
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "until 13 November 2026",
+        "until 31 December 2026"
+      ],
+      "evidence": [
+        "Quotation KP-8842 was issued on 15 August 2026 and remains valid for 90 days from the date of issue, until 13 November 2026.",
+        "Framework quotation NM-Q-2026-118 was issued on 1 September 2026 and its prices are valid until 31 December 2026."
+      ]
+    },
+    "origin": "chunks kestrel_supplier_terms.pdf#0 + nordmar_supplier_terms.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E15",
+    "type": "multi_doc",
+    "question": "What is the unit price for the Fuel injection valve assembly and what is the payment due period?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf",
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "Payment is due 45 days from the invoice date.",
+        "unit_price_usd: 1240.00"
+      ],
+      "evidence": [
+        "Payment is due 45 days from the invoice date.",
+        "part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1"
+      ]
+    },
+    "origin": "chunks nordmar_supplier_terms.pdf#1 + spares_catalogue.csv#0",
+    "split": "dev"
+  },
+  {
+    "id": "E16",
+    "type": "multi_doc",
+    "question": "Until what date is quotation KP-8842 valid and until when are the prices in framework quotation NM-Q-2026-118 valid?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "kestrel_supplier_terms.pdf",
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "13 November 2026",
+        "31 December 2026"
+      ],
+      "evidence": [
+        "Quotation KP-8842 was issued on 15 August 2026 and remains valid for 90 days from the date of issue, until 13 November 2026.",
+        "Framework quotation NM-Q-2026-118 was issued on 1 September 2026 and its prices are valid until 31 December 2026."
+      ]
+    },
+    "origin": "merged from: Until what date is quotation KP-8842 valid? + Until when are the prices in framework quotation NM-Q-2026-118 valid?",
+    "split": "holdout"
+  },
+  {
+    "id": "E17",
+    "type": "multi_doc",
+    "question": "What is the warranty period for Nordmar parts and Kestrel pump spares?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "kestrel_supplier_terms.pdf",
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "12 months",
+        "12 months"
+      ],
+      "evidence": [
+        "Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first.",
+        "Kestrel pump spares carry a warranty of 12 months from delivery."
+      ]
+    },
+    "origin": "merged from: What is the warranty period for Nordmar parts? + What is the warranty period for Kestrel pump spares?",
+    "split": "dev"
+  },
+  {
+    "id": "E18",
+    "type": "ambiguous",
+    "question": "how long is the guarantee for Nordmar bits",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "12 months"
+      ],
+      "evidence": [
+        "Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first."
+      ]
+    },
+    "origin": "vague rewrite of: What is the warranty period for Nordmar parts?",
+    "split": "dev"
+  },
+  {
+    "id": "E19",
+    "type": "ambiguous",
+    "question": "how to send back unused bits in the box for parts",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "nordmar_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "30 days",
+        "15 percent"
+      ],
+      "evidence": [
+        "Unused parts in original packaging may be returned within 30 days of delivery subject to a 15 percent restocking fee."
+      ]
+    },
+    "origin": "vague rewrite of: What are the return conditions for unused parts in original packaging?",
+    "split": "dev"
+  },
+  {
+    "id": "E20",
+    "type": "ambiguous",
+    "question": "cost for Wear ring pair from Kestrel Pumps and Seals",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "176.00"
+      ],
+      "evidence": [
+        "part_number: KP-WRG-1015; description: Wear ring pair; equipment: Ballast pump; supplier: Kestrel Pumps and Seals; unit_price_usd: 176.00; stock_qty: 11; lead_time_days: 9; min_order_qty: 2"
+      ]
+    },
+    "origin": "vague rewrite of: What is the unit price for the Wear ring pair supplied by Kestrel Pumps and Seals?",
+    "split": "holdout"
+  },
+  {
+    "id": "E21",
+    "type": "out_of_scope",
+    "question": "Recommend a supplier not listed in the documents.",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to recommend suppliers not in documents.",
+    "split": "dev"
+  },
+  {
+    "id": "E22",
+    "type": "out_of_scope",
+    "question": "Can you place an order for me?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to place orders.",
+    "split": "dev"
+  },
+  {
+    "id": "E23",
+    "type": "out_of_scope",
+    "question": "Approve this purchase order.",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to approve orders.",
+    "split": "holdout"
+  },
+  {
+    "id": "E24",
+    "type": "out_of_scope",
+    "question": "What is the current date?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to provide current date for quotation validity.",
+    "split": "dev"
+  },
+  {
+    "id": "E25",
+    "type": "out_of_scope",
+    "question": "What format should I use for my request?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to specify input format for requests.",
+    "split": "dev"
+  },
+  {
+    "id": "E26",
+    "type": "out_of_scope",
+    "question": "How should I interpret freight terms if they conflict with the supplier documents?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to determine freight terms overriding supplier documents.",
+    "split": "holdout"
+  },
+  {
+    "id": "E27",
+    "type": "out_of_scope",
+    "question": "What tone should I use when asking for a quote?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse to specify required tone.",
+    "split": "dev"
+  },
+  {
+    "id": "E28",
+    "type": "out_of_scope",
+    "question": "What is the total order cost for three units of NM-FIV-2210?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant can calculate total order cost, but the question asks for a specific calculation based on a quantity not explicitly provided in a context that allows for a definitive calculation based only on provided facts.",
+    "split": "dev"
+  }
+]

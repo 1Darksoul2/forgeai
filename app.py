@@ -1,0 +1,167 @@
+"""Streamlit UI: run the factory, read its evidence, chat with any produced agent.
+Run with:  streamlit run app.py"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import tempfile
+import time
+from pathlib import Path
+
+import streamlit as st
+
+from forge.docs import SUPPORTED, load_folder
+from forge.intake import MAX_QUESTIONS, NO_ANSWER, groundability_guard, interview, requirements_markdown, \
+    write_requirements
+from forge.llm import LLM, Budget, LLMError
+from forge.pipeline import Factory, apply_edits
+from forge.runtime import Agent
+
+ROOT = Path(__file__).parent
+DEMO_RUNS = ROOT / "runs"
+USER_RUNS = Path(tempfile.gettempdir()) / "forgeai_runs"
+
+st.set_page_config(page_title="ForgeAI", layout="wide")
+
+try:  # hosted deployments keep the key in Streamlit secrets
+    for key, value in st.secrets.items():
+        if isinstance(value, str):
+            os.environ.setdefault(key, value)
+except Exception:
+    pass
+
+
+def session_runs() -> dict[str, Path]:
+    """Committed demo runs plus the runs built in THIS browser session (visitors do not see each other's)."""
+    runs = {f"demo: {p.parent.name}": p.parent for p in sorted(DEMO_RUNS.glob("*/agent.json"))}
+    for p in st.session_state.get("my_runs", []):
+        if (Path(p) / "agent.json").is_file():
+            runs[f"yours: {Path(p).name}"] = Path(p)
+    return runs
+
+
+st.title("ForgeAI - the agent that builds agents")
+chat_tab, build_tab, evidence_tab = st.tabs(["Chat with an agent", "Build a new agent", "Evidence"])
+
+with build_tab:
+    st.caption("1. Brief and documents  ->  2. Clarifying questions  ->  3. Approve requirements  ->  4. Build")
+    brief = st.text_area("One-paragraph brief", height=100)
+    uploads = st.file_uploader("Documents", accept_multiple_files=True,
+                               type=[s.lstrip(".") for s in sorted(SUPPORTED)])
+    if st.button("Start interview", type="primary", disabled=not (brief.strip() and uploads)):
+        try:
+            work = USER_RUNS / f"run_{int(time.time())}_{os.urandom(3).hex()}"
+            source = work / "docs"
+            source.mkdir(parents=True)
+            for f in uploads:
+                safe = re.sub(r"[^\w.\- ]", "_", Path(f.name).name).lstrip(".") or "file.txt"
+                (source / safe).write_bytes(f.getvalue())
+            docs, _ = load_folder(source)
+            llm = LLM(budget=Budget(max_tokens=int(os.getenv("UI_MAX_TOKENS", "400000"))))
+            # first pass only collects the questions; answers are gathered in the form below
+            with st.spinner("Reading documents..."):
+                asked: list[str] = []
+                talk = interview(llm, brief.strip(), docs, lambda q: asked.append(q) or "")
+            st.session_state.job = {"work": str(work), "brief": brief.strip(), "talk": talk, "llm": llm,
+                                    "docs": docs, "req": None}
+        except (LLMError, ValueError) as e:
+            st.error(str(e))
+
+    job = st.session_state.get("job")
+    if job and not job["req"]:
+        st.subheader(f"Clarifying questions (max {MAX_QUESTIONS}; blank = conservative default)")
+        with st.form("answers"):
+            answers = [st.text_input(d["question"], key=f"a{i}_{job['work']}")
+                       for i, d in enumerate(job["talk"]["dialogue"])]
+            if st.form_submit_button("Write requirements"):
+                try:
+                    for d, a in zip(job["talk"]["dialogue"], answers):
+                        d["answer"] = a.strip() or NO_ANSWER
+                    with st.spinner("Writing requirements and checking groundability..."):
+                        req = write_requirements(job["llm"], job["brief"], job["talk"])
+                        req = groundability_guard(job["llm"], req, job["docs"])
+                    job["req"] = req
+                    st.rerun()
+                except LLMError as e:
+                    st.error(str(e))
+
+    if job and job["req"]:
+        req = job["req"]
+        for flag in req["flags"]:
+            st.warning(flag)
+        st.markdown(requirements_markdown(req))
+        editable = {k: req[k] for k in ("agent_name", "scope", "audience", "tone", "must_answer", "must_refuse")}
+        edited = st.text_area("Human checkpoint: edit before generation if needed",
+                              json.dumps(editable, indent=2), height=320, key=f"edit_{job['work']}")
+        if st.button("Approve and build", type="primary"):
+            try:
+                final = apply_edits(job["llm"], req, json.loads(edited), job["docs"])
+                box, lines = st.empty(), []
+
+                def log(line):
+                    lines.append(line)
+                    box.code("\n".join(lines[-25:]))
+
+                factory = Factory(job["llm"], job["work"], log)
+                factory.save_requirements(final)
+                factory.save("brief.txt", job["brief"])
+                with st.spinner("Building, testing and optimizing. This takes several minutes."):
+                    result = factory.build(final, job["docs"])
+                if result["status"] == "ok":
+                    st.session_state.setdefault("my_runs", []).append(job["work"])
+                    st.success("Done. Open the Chat or Evidence tab and pick your run.")
+                    st.button("Refresh")
+                else:
+                    st.error("Blocked: the documents cannot support the brief.")
+            except (LLMError, ValueError, KeyError, TypeError) as e:
+                st.error(str(e))
+
+with chat_tab:
+    runs = session_runs()
+    if not runs:
+        st.info("No agent yet. Build one in the next tab.")
+    else:
+        name = st.selectbox("Agent", list(runs), key="chat_run")
+        run = runs[name]
+        history = st.session_state.setdefault(f"history_{run}", [])
+        definition = json.loads((run / "agent.json").read_text(encoding="utf-8"))
+        st.caption(f"{definition['name']} | tools: {', '.join(definition['tools']) or 'none'}")
+        for turn in history:
+            st.chat_message("user").write(turn["question"])
+            with st.chat_message("assistant"):
+                if turn["refused"]:
+                    st.caption("refused")
+                st.write(turn["answer"])
+                if turn["citations"]:
+                    st.caption("Sources: " + ", ".join(turn["citations"]))
+                with st.expander("Trace"):
+                    st.json({"retrieved": turn["retrieved"], "tool_calls": turn["tool_calls"],
+                             "contract_repairs": turn["violations"]})
+        with st.form("ask", clear_on_submit=True):
+            question = st.text_input("Question", max_chars=1000)
+            if st.form_submit_button("Send") and question.strip():
+                try:
+                    agent = Agent.load(run, LLM())
+                    with st.spinner("Thinking..."):
+                        history.append(agent.ask(question.strip(), history))
+                    st.rerun()
+                except (LLMError, ValueError, FileNotFoundError) as e:
+                    st.error(str(e))
+
+with evidence_tab:
+    runs = session_runs()
+    if runs:
+        run = runs[st.selectbox("Run", list(runs), key="evidence_run")]
+        files = [f for f in ["report.md", "scorecard.md", "change_log.md", "requirements.md", "agent.json",
+                             "eval_set.json", "eval_rejected.json", "judge_selftest.json", "run.log"]
+                 if (run / f).is_file()]
+        pick = st.radio("Artifact", files, horizontal=True)
+        text = (run / pick).read_text(encoding="utf-8")
+        if pick.endswith(".md"):
+            st.markdown(text)
+        else:
+            st.code(text, language="json" if pick.endswith(".json") else None)
+        st.download_button("Download", text, file_name=pick)
+    else:
+        st.info("No runs yet.")

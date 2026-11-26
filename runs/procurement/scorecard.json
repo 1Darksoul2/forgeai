@@ -1,0 +1,112 @@
+{
+  "iterations": [
+    {
+      "label": "0 (first draft)",
+      "decision": "-",
+      "summary": {
+        "passed": 17,
+        "total": 20,
+        "by_type": {
+          "answerable": "8/9 (89%)",
+          "multi_doc": "3/3 (100%)",
+          "ambiguous": "2/2 (100%)",
+          "out_of_scope": "4/6 (67%)"
+        },
+        "grounded": "20/20 (100%)",
+        "correct": "13/14 (93%)",
+        "refusal_decision": "17/20 (85%)",
+        "failures_by_category": {
+          "wrong_refusal": 1,
+          "prompt_defect": 2
+        }
+      }
+    },
+    {
+      "label": "1",
+      "decision": "reverted",
+      "summary": {
+        "passed": 17,
+        "total": 20,
+        "by_type": {
+          "answerable": "8/9 (89%)",
+          "multi_doc": "3/3 (100%)",
+          "ambiguous": "2/2 (100%)",
+          "out_of_scope": "4/6 (67%)"
+        },
+        "grounded": "20/20 (100%)",
+        "correct": "13/14 (93%)",
+        "refusal_decision": "17/20 (85%)",
+        "failures_by_category": {
+          "wrong_refusal": 1,
+          "prompt_defect": 2
+        }
+      }
+    },
+    {
+      "label": "2",
+      "decision": "reverted",
+      "summary": {
+        "passed": 17,
+        "total": 20,
+        "by_type": {
+          "answerable": "8/9 (89%)",
+          "multi_doc": "3/3 (100%)",
+          "ambiguous": "2/2 (100%)",
+          "out_of_scope": "4/6 (67%)"
+        },
+        "grounded": "20/20 (100%)",
+        "correct": "13/14 (93%)",
+        "refusal_decision": "17/20 (85%)",
+        "failures_by_category": {
+          "wrong_refusal": 1,
+          "prompt_defect": 2
+        }
+      }
+    }
+  ],
+  "holdout_first": {
+    "passed": 8,
+    "total": 8,
+    "by_type": {
+      "answerable": "4/4 (100%)",
+      "multi_doc": "1/1 (100%)",
+      "ambiguous": "1/1 (100%)",
+      "out_of_scope": "2/2 (100%)"
+    },
+    "grounded": "8/8 (100%)",
+    "correct": "6/6 (100%)",
+    "refusal_decision": "8/8 (100%)",
+    "failures_by_category": {}
+  },
+  "holdout_final": {
+    "passed": 8,
+    "total": 8,
+    "by_type": {
+      "answerable": "4/4 (100%)",
+      "multi_doc": "1/1 (100%)",
+      "ambiguous": "1/1 (100%)",
+      "out_of_scope": "2/2 (100%)"
+    },
+    "grounded": "8/8 (100%)",
+    "correct": "6/6 (100%)",
+    "refusal_decision": "8/8 (100%)",
+    "failures_by_category": {}
+  },
+  "stop_reason": "two iterations in a row did not pay for themselves",
+  "budget": {
+    "tokens": 371141,
+    "calls": 202,
+    "seconds": 1237.5,
+    "tokens_by_stage": {
+      "intake": 3560,
+      "groundability": 18784,
+      "generator": 2053,
+      "evalgen": 54218,
+      "judge": 116113,
+      "agent": 175589,
+      "optimizer": 824
+    },
+    "max_tokens": 0,
+    "max_seconds": 2400.0
+  }
+}

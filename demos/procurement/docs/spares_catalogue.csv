@@ -1,0 +1,16 @@
+part_number,description,equipment,supplier,unit_price_usd,stock_qty,lead_time_days,min_order_qty
+NM-FIV-2210,Fuel injection valve assembly,Main engine MAN 6S50MC,Nordmar Engineering,1240.00,6,10,1
+NM-PRS-0415,Piston ring set,Main engine MAN 6S50MC,Nordmar Engineering,865.00,14,7,2
+NM-EXV-1180,Exhaust valve spindle,Main engine MAN 6S50MC,Nordmar Engineering,2310.00,0,35,1
+NM-GSK-0032,Cylinder cover gasket kit,Main engine MAN 6S50MC,Nordmar Engineering,96.50,40,5,5
+NM-BRG-7704,Turbocharger bearing kit,Turbocharger TCA66,Nordmar Engineering,1875.00,3,21,1
+NM-FNZ-5521,Fuel nozzle,Auxiliary engine Yanmar 6EY18,Nordmar Engineering,214.00,25,7,6
+KP-SEA-3301,Mechanical seal 55mm,Sea water cooling pump,Kestrel Pumps and Seals,188.00,18,6,2
+KP-IMP-3342,Bronze impeller,Sea water cooling pump,Kestrel Pumps and Seals,640.00,5,12,1
+KP-SHF-3360,Pump shaft stainless,Sea water cooling pump,Kestrel Pumps and Seals,455.00,0,28,1
+KP-ORK-1007,O-ring kit,Ballast pump,Kestrel Pumps and Seals,42.00,120,4,10
+KP-WRG-1015,Wear ring pair,Ballast pump,Kestrel Pumps and Seals,176.00,11,9,2
+KP-SEA-4410,Mechanical seal 70mm,Fire and general service pump,Kestrel Pumps and Seals,262.00,7,6,1
+KP-CPL-2208,Flexible coupling insert,Bilge pump,Kestrel Pumps and Seals,38.50,60,4,4
+NM-FLT-9001,Lube oil filter element,Auxiliary engine Yanmar 6EY18,Nordmar Engineering,27.75,200,3,12
+NM-THM-6120,Thermostatic valve element,Jacket cooling water system,Nordmar Engineering,153.00,9,14,2

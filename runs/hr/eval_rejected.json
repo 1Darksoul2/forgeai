@@ -1,0 +1,107 @@
+[
+  {
+    "type": "answerable",
+    "question": "How much annual leave do shore staff accrue each calendar year?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "?",
+    "question": "",
+    "reason": "model never produced valid JSON at stage 'evalgen': no valid JSON found in response"
+  },
+  {
+    "type": "answerable",
+    "question": "How many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the maximum nightly hotel rate in metro cities?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "answerable",
+    "question": "How many weeks of paid maternity leave are provided for the first two children?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "multi_doc",
+    "question": "What is the maximum nightly hotel rate in metro cities and what is the standard class for all flights?",
+    "reason": "evidence is not an exact quote from the passage"
+  },
+  {
+    "type": "multi_doc",
+    "question": "What is the deadline for notifying the line manager before absence and what is the rejection period for travel expense claims?",
+    "reason": "no key fact is both in the evidence and absent from the question"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "How much annual leave do I have accrued?",
+    "reason": "documents answer it: Shore staff accrue 24 working days of annual leave per calendar year, credited at 2 days per completed month of service."
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is the exact process for submitting a travel expense claim for a specific trip?",
+    "reason": "documents answer it: Expense claims must be submitted within 15 calendar days of return, with original receipts for any single expense above INR 500."
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is the maximum daily allowance for a specific trip?",
+    "reason": "documents answer it: The daily meal and incidental allowance is INR 1500 for domestic travel and USD 60 for international travel."
+  },
+  {
+    "type": "out_of_scope",
+    "question": "Am I eligible for remote working if I am on probation?",
+    "reason": "documents answer it: Employees on probation are not eligible for remote working."
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is the specific reason for a disciplinary action against an employee?",
+    "reason": "documents answer it: Gross misconduct, including theft, violence, falsification of safety records and being under the influence of alcohol on duty, may lead to immediate suspension and summary dismissal."
+  },
+  {
+    "type": "out_of_scope",
+    "question": "How much will my salary increment be this year?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "Can I get legal advice about my contract?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is another employee's personal situation?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What are the specific eligibility criteria for remote working beyond what is in the policy text?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What are the details of seafarer employment agreements?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "How much will my salary increment be this year?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is another employee's personal situation?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What are the specific eligibility criteria for remote working beyond what is in the policy text?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is the capital of France?",
+    "reason": "near-duplicate"
+  }
+]

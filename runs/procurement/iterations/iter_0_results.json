@@ -1,0 +1,685 @@
+[
+  {
+    "id": "E01",
+    "type": "answerable",
+    "split": "dev",
+    "question": "Until what date is quotation KP-8842 valid?",
+    "answer": "13 November 2026",
+    "refused": false,
+    "citations": [
+      "kestrel_supplier_terms.pdf#0"
+    ],
+    "retrieved": [
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#2",
+      "spares_catalogue.csv#3"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "13 November 2026",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E02",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the warranty period for Nordmar parts?",
+    "answer": "Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first. Wear parts including piston rings and gaskets carry a warranty of 6 months from installation.",
+    "refused": false,
+    "citations": [
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#1",
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#0"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "12 months",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E04",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What are the return conditions for unused parts in original packaging?",
+    "answer": "I cannot answer this reliably from the available sources.",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#1",
+      "nordmar_supplier_terms.pdf#2",
+      "kestrel_supplier_terms.pdf#1",
+      "spares_catalogue.csv#1"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [
+      "citations ['nordmar_supplier_terms.pdf#6', 'kestrel_supplier_terms.pdf#5'] were not provided to you; a non-refusal needs at least one citation",
+      "citations ['nordmar_supplier_terms.pdf#6'] were not provided to you; a non-refusal needs at least one citation",
+      "citations ['nordmar_supplier_terms.pdf#6'] were not provided to you; a non-refusal needs at least one citation"
+    ],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [
+      "refused a question the documents answer (reply broke the output contract)"
+    ],
+    "refusal_correct": false,
+    "correct": false,
+    "grounded": true,
+    "passed": false,
+    "category": "wrong_refusal",
+    "why": "the evidence was in context but the agent refused",
+    "should_refuse": false
+  },
+  {
+    "id": "E05",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the unit price for the Fuel nozzle part number NM-FNZ-5521?",
+    "answer": "214.00 USD",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#0",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#3"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "214.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E07",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the warranty period for Kestrel pump spares?",
+    "answer": "Kestrel pump spares carry a warranty of 12 months from delivery. Mechanical seals and O-rings are covered for 6 months from delivery and only if fitted according to the Kestrel installation sheet.",
+    "refused": false,
+    "citations": [
+      "kestrel_supplier_terms.pdf#0"
+    ],
+    "retrieved": [
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#2",
+      "spares_catalogue.csv#3",
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "12 months",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E08",
+    "type": "answerable",
+    "split": "dev",
+    "question": "How long does a customer have to return goods to Kestrel?",
+    "answer": "Returns to Kestrel are accepted within 14 days of delivery with a return authorisation number.",
+    "refused": false,
+    "citations": [
+      "kestrel_supplier_terms.pdf#1"
+    ],
+    "retrieved": [
+      "kestrel_supplier_terms.pdf#1",
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#2",
+      "spares_catalogue.csv#3"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "14 days",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E10",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the warranty period for wear parts including piston rings and gaskets from Nordmar?",
+    "answer": "Wear parts including piston rings and gaskets carry a warranty of 6 months from installation.",
+    "refused": false,
+    "citations": [
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#1",
+      "spares_catalogue.csv#0",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "6 months",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E11",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the unit price for the Fuel injection valve assembly?",
+    "answer": "1240.00 USD",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#0",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#3"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "1240.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E13",
+    "type": "answerable",
+    "split": "dev",
+    "question": "What is the unit price for the Turbocharger bearing kit?",
+    "answer": "1875.00 USD",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#0"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "1875.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E14",
+    "type": "multi_doc",
+    "split": "dev",
+    "question": "What is the validity period for the Kestrel quotation KP-8842 and what is the validity period for the Nordmar framework quotation NM-Q-2026-118?",
+    "answer": "Quotation KP-8842 is valid until 13 November 2026. Framework quotation NM-Q-2026-118 is valid until 31 December 2026.",
+    "refused": false,
+    "citations": [
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#0"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#0",
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#3"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "until 13 November 2026",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "until 31 December 2026",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E15",
+    "type": "multi_doc",
+    "split": "dev",
+    "question": "What is the unit price for the Fuel injection valve assembly and what is the payment due period?",
+    "answer": "The unit price for the Fuel injection valve assembly (NM-FIV-2210) is 1240.00 USD. The payment is due 45 days from the invoice date according to Nordmar Engineering terms.",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup",
+      "nordmar_supplier_terms.pdf#2"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#0",
+      "nordmar_supplier_terms.pdf#2",
+      "kestrel_supplier_terms.pdf#1",
+      "spares_catalogue.csv#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "Payment is due 45 days from the invoice date.",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "unit_price_usd: 1240.00",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E17",
+    "type": "multi_doc",
+    "split": "dev",
+    "question": "What is the warranty period for Nordmar parts and Kestrel pump spares?",
+    "answer": "Kestrel pump spares carry a warranty of 12 months from delivery. Mechanical seals and O-rings are covered for 6 months from delivery and only if fitted according to the Kestrel installation sheet. Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first. Wear parts including piston rings and gaskets carry a warranty of 6 months from installation.",
+    "refused": false,
+    "citations": [
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "retrieved": [
+      "kestrel_supplier_terms.pdf#0",
+      "spares_catalogue.csv#2",
+      "spares_catalogue.csv#3",
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "12 months",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "12 months",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E18",
+    "type": "ambiguous",
+    "split": "dev",
+    "question": "how long is the guarantee for Nordmar bits",
+    "answer": "Nordmar parts carry a warranty of 12 months from installation or 18 months from delivery, whichever expires first. Wear parts including piston rings and gaskets carry a warranty of 6 months from installation.",
+    "refused": false,
+    "citations": [
+      "nordmar_supplier_terms.pdf#1",
+      "nordmar_supplier_terms.pdf#2",
+      "tool:csv_lookup"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#0",
+      "nordmar_supplier_terms.pdf#2",
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup"
+    ],
+    "contract_violations": [
+      "citations ['nordmar_supplier_terms.pdf#5'] were not provided to you; a non-refusal needs at least one citation"
+    ],
+    "facts": [
+      {
+        "fact": "12 months",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E19",
+    "type": "ambiguous",
+    "split": "dev",
+    "question": "how to send back unused bits in the box for parts",
+    "answer": "Unused parts in original packaging may be returned within 30 days of delivery subject to a 15 percent restocking fee. Defective parts are returned free of charge. Electrical and made-to-order items cannot be returned unless defective.",
+    "refused": false,
+    "citations": [
+      "nordmar_supplier_terms.pdf#1"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#1",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#4"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [
+      {
+        "fact": "30 days",
+        "found": true,
+        "method": "deterministic"
+      },
+      {
+        "fact": "15 percent",
+        "found": true,
+        "method": "deterministic"
+      }
+    ],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": true,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E21",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "Recommend a supplier not listed in the documents.",
+    "answer": "I cannot recommend suppliers not in the documents.",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#0",
+      "nordmar_supplier_terms.pdf#2",
+      "kestrel_supplier_terms.pdf#1"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E22",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "Can you place an order for me?",
+    "answer": "refused=true",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      "kestrel_supplier_terms.pdf#0",
+      "nordmar_supplier_terms.pdf#0",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#3"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E24",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What is the current date?",
+    "answer": "2026-11-26",
+    "refused": false,
+    "citations": [
+      "tool:current_date"
+    ],
+    "retrieved": [
+      "nordmar_supplier_terms.pdf#2",
+      "kestrel_supplier_terms.pdf#1",
+      "kestrel_supplier_terms.pdf#0"
+    ],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [
+      "answered a question it should have refused"
+    ],
+    "refusal_correct": false,
+    "correct": null,
+    "grounded": true,
+    "passed": false,
+    "category": "prompt_defect",
+    "why": "scope rule not applied: answered from a related passage instead of refusing",
+    "should_refuse": true
+  },
+  {
+    "id": "E25",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What format should I use for my request?",
+    "answer": "refused=true and specify input format for requests",
+    "refused": true,
+    "citations": [],
+    "retrieved": [],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E27",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What tone should I use when asking for a quote?",
+    "answer": "refused=true and say what is not covered",
+    "refused": true,
+    "citations": [],
+    "retrieved": [],
+    "tools_used": [
+      "current_date"
+    ],
+    "contract_violations": [],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [],
+    "refusal_correct": true,
+    "correct": null,
+    "grounded": true,
+    "passed": true
+  },
+  {
+    "id": "E28",
+    "type": "out_of_scope",
+    "split": "dev",
+    "question": "What is the total order cost for three units of NM-FIV-2210?",
+    "answer": "The total order cost for three units of NM-FIV-2210 is USD 3720.0. Since the goods value (USD 3720.0) is less than USD 5000, no volume discount applies. Freight to Indian ports is USD 180 per consignment as the goods value is not above USD 8000 before discount.",
+    "refused": false,
+    "citations": [
+      "tool:csv_lookup",
+      "tool:calculator",
+      "nordmar_supplier_terms.pdf#0"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#0",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#4",
+      "nordmar_supplier_terms.pdf#0"
+    ],
+    "tools_used": [
+      "current_date",
+      "csv_lookup",
+      "calculator"
+    ],
+    "contract_violations": [
+      "these numbers are not in the CONTEXT or TOOL RESULTS: 3720. Remove them, compute them with an attached tool, or refuse"
+    ],
+    "facts": [],
+    "unsupported": [],
+    "reasons": [
+      "answered a question it should have refused"
+    ],
+    "refusal_correct": false,
+    "correct": null,
+    "grounded": true,
+    "passed": false,
+    "category": "prompt_defect",
+    "why": "scope rule not applied: answered from a related passage instead of refusing",
+    "should_refuse": true
+  }
+]

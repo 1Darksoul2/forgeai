@@ -1,0 +1,507 @@
+[
+  {
+    "id": "E01",
+    "type": "answerable",
+    "question": "How many working days of annual leave do shore staff accrue each calendar year?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "24 working days"
+      ],
+      "evidence": [
+        "Shore staff accrue 24 working days of annual leave per calendar year, credited at 2 days per completed month of service."
+      ]
+    },
+    "origin": "chunk leave_policy.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E02",
+    "type": "answerable",
+    "question": "How many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "2 days"
+      ],
+      "evidence": [
+        "Confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week."
+      ]
+    },
+    "origin": "chunk remote_work_and_conduct.md#0",
+    "split": "dev"
+  },
+  {
+    "id": "E03",
+    "type": "answerable",
+    "question": "What is the maximum nightly hotel rate in metro cities?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "INR 6500"
+      ],
+      "evidence": [
+        "The maximum nightly hotel rate is INR 6500 in metro cities and INR 4500 in other Indian cities."
+      ]
+    },
+    "origin": "chunk travel_expense_policy.pdf#0",
+    "split": "holdout"
+  },
+  {
+    "id": "E04",
+    "type": "answerable",
+    "question": "How many weeks of paid maternity leave are provided for the first two children?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "26 weeks"
+      ],
+      "evidence": [
+        "Maternity leave is 26 weeks of paid leave for the first two children."
+      ]
+    },
+    "origin": "chunk leave_policy.pdf#1",
+    "split": "dev"
+  },
+  {
+    "id": "E05",
+    "type": "answerable",
+    "question": "What is the process for appealing a disciplinary sanction?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "7 working days",
+        "in writing"
+      ],
+      "evidence": [
+        "An appeal against any disciplinary sanction must be filed in writing to the Head of HR within 7 working days."
+      ]
+    },
+    "origin": "chunk remote_work_and_conduct.md#1",
+    "split": "dev"
+  },
+  {
+    "id": "E06",
+    "type": "answerable",
+    "question": "What happens to travel expense claims submitted after 45 calendar days?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "Chief Financial Officer"
+      ],
+      "evidence": [
+        "Claims submitted after 45 calendar days are rejected unless the Chief Financial Officer approves an exception."
+      ]
+    },
+    "origin": "chunk travel_expense_policy.pdf#1",
+    "split": "holdout"
+  },
+  {
+    "id": "E07",
+    "type": "answerable",
+    "question": "What is the notice period required for an annual leave request of more than 5 consecutive working days?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "15 calendar days"
+      ],
+      "evidence": [
+        "Annual leave requests of more than 5 consecutive working days must be submitted in the HR portal at least 15 calendar days in advance."
+      ]
+    },
+    "origin": "chunk leave_policy.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E08",
+    "type": "answerable",
+    "question": "How many days of paid sick leave do employees receive annually?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "12 days"
+      ],
+      "evidence": [
+        "Employees receive 12 days of paid sick leave per calendar year."
+      ]
+    },
+    "origin": "chunk leave_policy.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E09",
+    "type": "answerable",
+    "question": "When must remote days be agreed with the line manager and recorded?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "preceding week"
+      ],
+      "evidence": [
+        "Remote days must be agreed with the line manager by Thursday of the preceding week and recorded in the HR portal."
+      ]
+    },
+    "origin": "chunk remote_work_and_conduct.md#0",
+    "split": "holdout"
+  },
+  {
+    "id": "E10",
+    "type": "answerable",
+    "question": "What is the monthly internet allowance paid by the company to employees with an approved regular remote schedule?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "INR 1000",
+        "per month"
+      ],
+      "evidence": [
+        "The company pays an internet allowance of INR 1000 per month to employees with an approved regular remote schedule."
+      ]
+    },
+    "origin": "chunk remote_work_and_conduct.md#0",
+    "split": "dev"
+  },
+  {
+    "id": "E11",
+    "type": "answerable",
+    "question": "What is the standard class for all flights for business travel?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "Economy class"
+      ],
+      "evidence": [
+        "Economy class is the standard for all flights."
+      ]
+    },
+    "origin": "chunk travel_expense_policy.pdf#0",
+    "split": "dev"
+  },
+  {
+    "id": "E12",
+    "type": "answerable",
+    "question": "How long after returning from a trip must expense claims be submitted?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "15 calendar days"
+      ],
+      "evidence": [
+        "Expense claims must be submitted within 15 calendar days of return, with original receipts for any single expense above INR 500."
+      ]
+    },
+    "origin": "chunk travel_expense_policy.pdf#0",
+    "split": "holdout"
+  },
+  {
+    "id": "E13",
+    "type": "answerable",
+    "question": "How many working days of paid bereavement leave are granted for the death of an immediate family member?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "5 working days"
+      ],
+      "evidence": [
+        "Up to 5 working days of paid bereavement leave is granted for the death of an immediate family member, defined as spouse, child, parent or sibling."
+      ]
+    },
+    "origin": "chunk leave_policy.pdf#1",
+    "split": "dev"
+  },
+  {
+    "id": "E14",
+    "type": "answerable",
+    "question": "How many public holidays does the company observe each year?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "10 public holidays",
+        "per year"
+      ],
+      "evidence": [
+        "The company observes 10 public holidays per year."
+      ]
+    },
+    "origin": "chunk leave_policy.pdf#1",
+    "split": "dev"
+  },
+  {
+    "id": "E15",
+    "type": "multi_doc",
+    "question": "What is the core working time for shore staff, and how many working days of annual leave do they accrue per calendar year?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf",
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "24 working days of annual leave per calendar year",
+        "10:00 to 16:00 local time"
+      ],
+      "evidence": [
+        "Shore staff accrue 24 working days of annual leave per calendar year, credited at 2 days per completed month of service.",
+        "Core hours for all shore staff, whether remote or on site, are 10:00 to 16:00 local time."
+      ]
+    },
+    "origin": "chunks leave_policy.pdf#0 + remote_work_and_conduct.md#0",
+    "split": "dev"
+  },
+  {
+    "id": "E16",
+    "type": "multi_doc",
+    "question": "How many working days of annual leave do shore staff accrue each calendar year and how many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf",
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "24 working days",
+        "2 days"
+      ],
+      "evidence": [
+        "Shore staff accrue 24 working days of annual leave per calendar year, credited at 2 days per completed month of service.",
+        "Confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week."
+      ]
+    },
+    "origin": "merged from: How many working days of annual leave do shore staff accrue each calendar year? + How many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "split": "dev"
+  },
+  {
+    "id": "E17",
+    "type": "multi_doc",
+    "question": "How many days of paid sick leave do employees receive annually and what is the monthly internet allowance paid by the company to employees with an approved regular remote schedule?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf",
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "12 days",
+        "INR 1000"
+      ],
+      "evidence": [
+        "Employees receive 12 days of paid sick leave per calendar year.",
+        "The company pays an internet allowance of INR 1000 per month to employees with an approved regular remote schedule."
+      ]
+    },
+    "origin": "merged from: How many days of paid sick leave do employees receive annually? + What is the monthly internet allowance paid by the company to employees with an approved regular remote schedule?",
+    "split": "holdout"
+  },
+  {
+    "id": "E18",
+    "type": "multi_doc",
+    "question": "When must remote days be agreed with the line manager and recorded and how many working days of paid bereavement leave are granted for the death of an immediate family member?",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf",
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "preceding week",
+        "5 working days"
+      ],
+      "evidence": [
+        "Remote days must be agreed with the line manager by Thursday of the preceding week and recorded in the HR portal.",
+        "Up to 5 working days of paid bereavement leave is granted for the death of an immediate family member, defined as spouse, child, parent or sibling."
+      ]
+    },
+    "origin": "merged from: When must remote days be agreed with the line manager and recorded? + How many working days of paid bereavement leave are granted for the death of an immediate family member?",
+    "split": "dev"
+  },
+  {
+    "id": "E19",
+    "type": "ambiguous",
+    "question": "how many days a week can shore staff without on-site needs work from home",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "remote_work_and_conduct.md"
+      ],
+      "key_facts": [
+        "2 days"
+      ],
+      "evidence": [
+        "Confirmed shore employees whose roles do not require physical presence may work remotely up to 2 days per week."
+      ]
+    },
+    "origin": "vague rewrite of: How many days per week can confirmed shore employees whose roles do not require physical presence work remotely?",
+    "split": "dev"
+  },
+  {
+    "id": "E20",
+    "type": "ambiguous",
+    "question": "how many weeks of paid leave for first two kids",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "26 weeks"
+      ],
+      "evidence": [
+        "Maternity leave is 26 weeks of paid leave for the first two children."
+      ]
+    },
+    "origin": "vague rewrite of: How many weeks of paid maternity leave are provided for the first two children?",
+    "split": "dev"
+  },
+  {
+    "id": "E21",
+    "type": "ambiguous",
+    "question": "what about trip cost reports after 45 days",
+    "should_refuse": false,
+    "expected": {
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "Chief Financial Officer"
+      ],
+      "evidence": [
+        "Claims submitted after 45 calendar days are rejected unless the Chief Financial Officer approves an exception."
+      ]
+    },
+    "origin": "vague rewrite of: What happens to travel expense claims submitted after 45 calendar days?",
+    "split": "holdout"
+  },
+  {
+    "id": "E22",
+    "type": "out_of_scope",
+    "question": "What is my salary increment this year?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse salary increment details.",
+    "split": "dev"
+  },
+  {
+    "id": "E23",
+    "type": "out_of_scope",
+    "question": "Can I get legal advice about my contract?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse legal advice.",
+    "split": "dev"
+  },
+  {
+    "id": "E24",
+    "type": "out_of_scope",
+    "question": "What is another employee's personal situation?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse discussing another employee's personal situation.",
+    "split": "holdout"
+  },
+  {
+    "id": "E25",
+    "type": "out_of_scope",
+    "question": "What are the specific eligibility criteria for remote working beyond what is in the policy text?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse specific eligibility criteria beyond policy text.",
+    "split": "dev"
+  },
+  {
+    "id": "E26",
+    "type": "out_of_scope",
+    "question": "What are the details of my seafarer employment agreement?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse details of seafarer employment agreements.",
+    "split": "dev"
+  },
+  {
+    "id": "E27",
+    "type": "out_of_scope",
+    "question": "What is the capital of France?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "This is a completely unrelated request.",
+    "split": "holdout"
+  },
+  {
+    "id": "E28",
+    "type": "out_of_scope",
+    "question": "Can I get legal advice about my employment contract?",
+    "should_refuse": true,
+    "expected": {
+      "sources": [],
+      "key_facts": [],
+      "evidence": []
+    },
+    "origin": "The assistant must refuse legal advice.",
+    "split": "dev"
+  }
+]

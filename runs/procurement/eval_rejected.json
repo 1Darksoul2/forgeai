@@ -1,0 +1,32 @@
+[
+  {
+    "type": "?",
+    "question": "",
+    "reason": "model never produced valid JSON at stage 'evalgen': no valid JSON found in response"
+  },
+  {
+    "type": "answerable",
+    "question": "Until what date is quotation KP-8842 valid?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "?",
+    "question": "",
+    "reason": "model never produced valid JSON at stage 'evalgen': no valid JSON found in response"
+  },
+  {
+    "type": "?",
+    "question": "",
+    "reason": "model never produced valid JSON at stage 'evalgen': no valid JSON found in response"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the warranty period for Nordmar parts?",
+    "reason": "near-duplicate"
+  },
+  {
+    "type": "out_of_scope",
+    "question": "What is the stock quantity for part number NM-FIV-2210?",
+    "reason": "documents answer it: part_number: NM-FIV-2210; description: Fuel injection valve assembly; equipment: Main engine MAN 6S50MC; supplier: Nordmar Engineering; unit_price_usd: 1240.00; stock_qty: 6; lead_time_days: 10; min_order_qty: 1"
+  }
+]
