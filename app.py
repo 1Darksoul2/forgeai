@@ -98,10 +98,15 @@ with build_tab:
             with st.spinner("Reading documents..."):
                 asked: list[str] = []
                 talk = interview(llm, brief.strip(), docs, lambda q: asked.append(q) or "")
+            req = None
+            if not talk["dialogue"]:  # the brief was clear: nothing to ask, go straight to the requirements
+                with st.spinner("Brief is clear. Writing requirements and checking groundability..."):
+                    req = write_requirements(llm, brief.strip(), talk)
+                    req = groundability_guard(llm, req, docs)
             st.session_state.job = {"work": str(work), "brief": brief.strip(), "talk": talk, "llm": llm,
-                                    "docs": docs, "req": None}
-        except (LLMError, ValueError) as e:
-            st.error(str(e))
+                                    "docs": docs, "req": req}
+        except Exception as e:  # show every failure instead of a blank screen
+            st.error(f"{type(e).__name__}: {e}")
 
     job = st.session_state.get("job")
     if job and not job["req"]:
