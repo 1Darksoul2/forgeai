@@ -45,13 +45,20 @@ load_env()  # local runs: pick up .env so the key tab does not claim "no key"
 PROVIDER_CHOICES = ["nvidia", "groq", "openrouter", "gemini", "huggingface"]
 
 
+# a model that exists for each provider (blank model box -> this, never the model names in .env)
+UI_DEFAULT_MODELS = {"gemini": "gemini-2.5-flash", "nvidia": "nvidia/nemotron-3.5-bolt-e4b",
+                     "groq": "openai/gpt-oss-20b", "openrouter": "meta-llama/llama-3.1-8b-instruct",
+                     "huggingface": "meta-llama/Llama-3.1-8B-Instruct"}
+
+
 def make_llm(budget: Budget | None = None) -> LLM:
-    """Build the client from this visitor's key if they typed one, else from the environment / .env."""
+    """Use the key typed in the API key tab if there is one, else the environment / .env."""
     key = st.session_state.get("user_key", "")
     if not key:
         return LLM(budget=budget)
-    return LLM(provider=st.session_state.get("user_provider"), model=st.session_state.get("user_model") or None,
-               judge_model=st.session_state.get("user_model") or None, api_key=key, budget=budget)
+    provider = st.session_state.get("user_provider") or "nvidia"
+    model = st.session_state.get("user_model") or UI_DEFAULT_MODELS.get(provider)
+    return LLM(provider=provider, model=model, judge_model=model, api_key=key, budget=budget)
 
 
 st.title("ForgeAI - the agent that builds agents")
@@ -65,7 +72,7 @@ with key_tab:
              "in the Evidence tab needs no key.")
     provider = st.selectbox("Provider", PROVIDER_CHOICES, key="user_provider")
     typed = st.text_input("API key", type="password", key="user_key_input")
-    model = st.text_input("Model name (optional, blank = the provider's default)", key="user_model_input")
+    model = st.text_input("Model name (optional; blank = a sensible default, gemini-2.5-flash for Gemini)", key="user_model_input")
     if st.button("Use this key", type="primary", disabled=not typed.strip()):
         st.session_state.user_key = typed.strip()
         st.session_state.user_model = model.strip()
