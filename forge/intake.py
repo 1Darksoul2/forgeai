@@ -35,7 +35,10 @@ def interview(llm: LLM, brief: str, docs: list[Document], answer: Callable[[str]
                         required=("requested", "questions"))
     questions = _strings(analysis["questions"], MAX_QUESTIONS)  # hard cap, enforced in code
     dialogue = [{"question": q, "answer": (answer(q) or "").strip() or NO_ANSWER} for q in questions]
-    return {"requested": _strings(analysis["requested"]), "dialogue": dialogue, "inventory": inv}
+    # behaviour instructions are not document topics: the guard would wrongly call them unsupported
+    style = re.compile(r"^\W*(be|stay|keep|always|never|refuse|decline|do not|don't|use a|sound)\b", re.I)
+    requested = [t for t in _strings(analysis["requested"]) if not style.match(t)]
+    return {"requested": requested, "dialogue": dialogue, "inventory": inv}
 
 
 def format_dialogue(dialogue: list[dict]) -> str:

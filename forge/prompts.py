@@ -19,6 +19,8 @@ DOCUMENT FOLDER (names, headings, openings):
 Do two things.
 1. "requested": split the BRIEF into atomic things the assistant is asked to answer or do. Copy only what the
    BRIEF asks for, even if the documents seem unable to support it. Do not add topics from the documents.
+   List subject-matter topics only (things a document could answer). Style, tone, length and refusal
+   instructions ("be friendly", "be brief", "refuse anything else") are NOT topics: leave them out.
 2. "questions": at most 5 short clarifying questions whose answers would change how the assistant is built
    (audience, tone, what to refuse, ambiguous scope, gaps between brief and documents). Ask fewer if the brief is clear.
 
