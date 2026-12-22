@@ -84,7 +84,7 @@ with build_tab:
     brief = st.text_area("One-paragraph brief", height=100)
     uploads = st.file_uploader("Documents", accept_multiple_files=True,
                                type=[s.lstrip(".") for s in sorted(SUPPORTED)])
-    if st.button("Start interview", type="primary", disabled=not (brief.strip() and uploads)):
+    if st.button("Continue", type="primary", disabled=not (brief.strip() and uploads)):
         try:
             work = USER_RUNS / f"run_{int(time.time())}_{os.urandom(3).hex()}"
             source = work / "docs"
