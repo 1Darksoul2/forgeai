@@ -89,7 +89,8 @@ def extract_json(text: str):
 
 class LLM:
     def __init__(self, provider: str | None = None, model: str | None = None,
-                 budget: Budget | None = None):
+                 budget: Budget | None = None, api_key: str | None = None,
+                 judge_model: str | None = None):
         load_env()
         provider = (provider or os.getenv("LLM_PROVIDER") or "groq").lower()
         if provider not in PROVIDERS:
@@ -98,8 +99,9 @@ class LLM:
         self.provider = provider
         self.base_url = (os.getenv("LLM_BASE_URL") or base or "").rstrip("/")
         self.model = model or os.getenv("LLM_MODEL") or default_model
-        self.judge_model = os.getenv("JUDGE_MODEL") or self.model
-        self.api_key = os.getenv("LLM_API_KEY") or (os.getenv(key_var) if key_var else None)
+        self.judge_model = judge_model or os.getenv("JUDGE_MODEL") or self.model
+        # an explicit key (e.g. typed into the web UI) is kept on this object only, never in os.environ
+        self.api_key = api_key or os.getenv("LLM_API_KEY") or (os.getenv(key_var) if key_var else None)
         self.budget = budget or Budget()
         self.min_interval = float(os.getenv("LLM_MIN_INTERVAL", "0"))
         self._last_call = 0.0

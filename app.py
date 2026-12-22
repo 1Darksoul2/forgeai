@@ -41,8 +41,43 @@ def session_runs() -> dict[str, Path]:
     return runs
 
 
+PROVIDER_CHOICES = ["nvidia", "groq", "openrouter", "gemini", "huggingface"]
+
+
+def make_llm(budget: Budget | None = None) -> LLM:
+    """Build the client from this visitor's key if they typed one, else from the environment / .env."""
+    key = st.session_state.get("user_key", "")
+    if not key:
+        return LLM(budget=budget)
+    return LLM(provider=st.session_state.get("user_provider"), model=st.session_state.get("user_model") or None,
+               judge_model=st.session_state.get("user_model") or None, api_key=key, budget=budget)
+
+
 st.title("ForgeAI - the agent that builds agents")
-chat_tab, build_tab, evidence_tab = st.tabs(["Chat with an agent", "Build a new agent", "Evidence"])
+key_tab, chat_tab, build_tab, evidence_tab = st.tabs(
+    ["API key", "Chat with an agent", "Build a new agent", "Evidence"])
+
+with key_tab:
+    st.write("Chat and Build call a language model, so they need **your own API key**. "
+             "The key is kept only in this browser session's memory: it is never written to disk, "
+             "never logged and never shared with other visitors. Reading the saved demo runs "
+             "in the Evidence tab needs no key.")
+    provider = st.selectbox("Provider", PROVIDER_CHOICES, key="user_provider")
+    typed = st.text_input("API key", type="password", key="user_key_input")
+    model = st.text_input("Model name (optional, blank = the provider's default)", key="user_model_input")
+    if st.button("Use this key", type="primary", disabled=not typed.strip()):
+        st.session_state.user_key = typed.strip()
+        st.session_state.user_model = model.strip()
+        st.success(f"Key set for {provider} (length {len(typed.strip())}). Now use the Chat or Build tab.")
+    if st.session_state.get("user_key"):
+        st.caption("A key is active for this session.")
+        if st.button("Forget the key"):
+            for k in ("user_key", "user_model", "user_key_input"):
+                st.session_state.pop(k, None)
+            st.rerun()
+    elif not os.getenv("LLM_API_KEY") and not any(os.getenv(k) for k in (
+            "NVIDIA_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY", "HF_TOKEN")):
+        st.warning("No key set yet.")
 
 with build_tab:
     st.caption("1. Brief and documents  ->  2. Clarifying questions  ->  3. Approve requirements  ->  4. Build")
@@ -58,7 +93,7 @@ with build_tab:
                 safe = re.sub(r"[^\w.\- ]", "_", Path(f.name).name).lstrip(".") or "file.txt"
                 (source / safe).write_bytes(f.getvalue())
             docs, _ = load_folder(source)
-            llm = LLM(budget=Budget(max_tokens=int(os.getenv("UI_MAX_TOKENS", "400000"))))
+            llm = make_llm(Budget(max_tokens=int(os.getenv("UI_MAX_TOKENS", "400000"))))
             # first pass only collects the questions; answers are gathered in the form below
             with st.spinner("Reading documents..."):
                 asked: list[str] = []
@@ -142,7 +177,7 @@ with chat_tab:
             question = st.text_input("Question", max_chars=1000)
             if st.form_submit_button("Send") and question.strip():
                 try:
-                    agent = Agent.load(run, LLM())
+                    agent = Agent.load(run, make_llm())
                     with st.spinner("Thinking..."):
                         history.append(agent.ask(question.strip(), history))
                     st.rerun()
