@@ -20,7 +20,11 @@ from forge.runtime import Agent
 
 ROOT = Path(__file__).parent
 DEMO_RUNS = ROOT / "runs"
-USER_RUNS = Path(tempfile.gettempdir()) / "forgeai_runs"
+load_env()
+# Local use: set FORGE_RUNS_DIR (a folder) and FORGE_SHOW_ALL_RUNS=1 in .env to keep built agents between
+# restarts. Hosted use (default): temp folder, and each visitor sees only the runs from their own session.
+USER_RUNS = Path(os.getenv("FORGE_RUNS_DIR") or Path(tempfile.gettempdir()) / "forgeai_runs")
+SHOW_ALL_RUNS = os.getenv("FORGE_SHOW_ALL_RUNS") == "1"
 
 st.set_page_config(page_title="ForgeAI", layout="wide")
 
@@ -35,7 +39,8 @@ except Exception:
 def session_runs() -> dict[str, Path]:
     """Committed demo runs plus the runs built in THIS browser session (visitors do not see each other's)."""
     runs = {f"demo: {p.parent.name}": p.parent for p in sorted(DEMO_RUNS.glob("*/agent.json"))}
-    for p in st.session_state.get("my_runs", []):
+    saved = [p.parent for p in sorted(USER_RUNS.glob("*/agent.json"))] if SHOW_ALL_RUNS else []
+    for p in saved + [Path(x) for x in st.session_state.get("my_runs", [])]:
         if (Path(p) / "agent.json").is_file():
             runs[f"yours: {Path(p).name}"] = Path(p)
     return runs
