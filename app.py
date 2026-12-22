@@ -14,7 +14,7 @@ import streamlit as st
 from forge.docs import SUPPORTED, load_folder
 from forge.intake import MAX_QUESTIONS, NO_ANSWER, groundability_guard, interview, requirements_markdown, \
     write_requirements
-from forge.llm import LLM, Budget, LLMError
+from forge.llm import LLM, Budget, LLMError, load_env
 from forge.pipeline import Factory, apply_edits
 from forge.runtime import Agent
 
@@ -41,6 +41,7 @@ def session_runs() -> dict[str, Path]:
     return runs
 
 
+load_env()  # local runs: pick up .env so the key tab does not claim "no key"
 PROVIDER_CHOICES = ["nvidia", "groq", "openrouter", "gemini", "huggingface"]
 
 
